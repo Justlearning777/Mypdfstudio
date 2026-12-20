@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My PDF Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">PDF</span>
+      <span>My PDF Studio</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <span class="version">Free PDF Editor</span>
+      <a href="/privacy" style="color: #93c5fd; font-size: 13px; text-decoration: none; font-weight: bold;">Privacy Policy</a>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="welcome">
+      <h1>Your PDF Workspace</h1>
+      <p>Upload a PDF to edit text directly, e-sign, or use the quick converter tools below.</p>
+
+      <label for="pdfUpload" class="upload-button">
+        + Open PDF File
+      </label>
+      <input type="file" id="pdfUpload" accept=".pdf,application/pdf">
+      <p id="fileName">No document selected</p>
+    </section>
+
+    <section class="quick-tools">
+      <label for="mergeInput" class="tool-chip">📎 Merge PDFs</label>
+      <input type="file" id="mergeInput" accept=".pdf,application/pdf" multiple hidden>
+
+      <label for="imgToPdfInput" class="tool-chip">🖼️ Photos → PDF</label>
+      <input type="file" id="imgToPdfInput" accept="image/*" multiple hidden>
+
+      <label for="pdfToImgInput" class="tool-chip">📸 PDF → Photos</label>
+      <input type="file" id="pdfToImgInput" accept=".pdf,application/pdf" hidden>
+
+      <label for="pdfToCsvInput" class="tool-chip">📊 PDF → Excel (CSV)</label>
+      <input type="file" id="pdfToCsvInput" accept=".pdf,application/pdf" hidden>
+    </section>
+
+    <section class="toolbar">
+      <button id="prevPage">← Prev</button>
+      <span id="pageInfo">Page 0 of 0</span>
+      <button id="nextPage">Next →</button>
+
+      <button id="zoomOut">−</button>
+      <span id="zoomInfo">100%</span>
+      <button id="zoomIn">+</button>
+
+      <button id="rotatePageBtn" type="button">↻ Rotate</button>
+      <button id="deletePageBtn" type="button">✖ Delete Page</button>
+
+      <button id="addTextBtn" type="button">➕ Add Text</button>
+      <button id="dateStampBtn" type="button">📅 Date</button>
+      <button id="whiteoutBtn" type="button">⬜ Whiteout</button>
+      <button id="signBtn" type="button">✍ E-Sign</button>
+
+      <button id="undoBtn" type="button">↩ Undo</button>
+      <button id="resetPageBtn" type="button">🗑 Reset Page</button>
+
+      <button id="downloadBtn">Save Edited PDF</button>
+    </section>
+
+    <section class="viewer" id="dropZone">
+      <div id="placeholder">
+        <div class="placeholder-icon">📄</div>
+        <h2>Drop your PDF here</h2>
+        <p>Or click below to browse your computer</p>
+        <label for="pdfUpload" class="upload-button">
+          Choose PDF File
+        </label>
+      </div>
+      <div id="pageContainer" hidden>
+        <canvas id="pdfCanvas"></canvas>
+        <div id="textLayer"></div>
+      </div>
+    </section>
+
+    <!-- Signature Modal -->
+    <div id="sigModal" class="modal" hidden>
+      <div class="modal-box">
+        <h3>Draw or Upload Signature</h3>
+
+        <div class="sig-upload-row">
+          <label for="sigUpload" class="sig-upload-btn">📷 Upload Signature Photo</label>
+          <input type="file" id="sigUpload" accept="image/*" hidden>
+        </div>
+
+        <canvas id="sigCanvas" width="400" height="160"></canvas>
+
+        <div id="sigSliderRow" class="sig-slider-row" hidden>
+          <label for="sigThreshold">Clean background:</label>
+          <input type="range" id="sigThreshold" min="80" max="245" value="180">
+        </div>
+
+        <div class="modal-actions">
+          <button id="clearSig" type="button">Clear</button>
+          <button id="applySig" type="button">Use Signature</button>
+          <button id="closeSig" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Options Modal (All Optional) -->
+    <div id="saveModal" class="modal" hidden>
+      <div class="modal-box save-modal-box">
+        <h3>Save PDF Options</h3>
+        <p class="save-hint">Everything below is optional—leave blank if not needed.</p>
+
+        <div class="save-field">
+          <label for="watermarkInput">Watermark Text (Optional)</label>
+          <input type="text" id="watermarkInput" placeholder="e.g. CONFIDENTIAL or DRAFT">
+        </div>
+
+        <div class="save-field">
+          <label for="passwordInput">Password Protect (Optional)</label>
+          <input type="password" id="passwordInput" placeholder="Leave blank for no password">
+        </div>
+
+        <label class="save-checkbox">
+          <input type="checkbox" id="pageNumbersCheck">
+          Add page numbers at bottom (e.g. 1 / 5)
+        </label>
+
+        <div class="modal-actions">
+          <button id="confirmSaveBtn" type="button" class="primary-btn">Download PDF</button>
+          <button id="cancelSaveBtn" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="status">Welcome to My PDF Studio.</p>
+  </main>
+
+  <footer style="text-align: center; padding: 10px 0 30px; font-size: 13px; color: #687386;">
+    <span>🔒 Your files are processed in memory and never stored.</span>
+    &nbsp;·&nbsp;
+    <a href="/privacy" style="color: #2864d7; text-decoration: none; font-weight: bold;">Privacy Policy</a>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="/static/script.js"></script>
+
+</body>
+</html>
